@@ -14,7 +14,7 @@ GODOT=${GODOT_BIN:-godot}
 LOG_DIR=$(mktemp -d)
 trap 'rm -rf "$LOG_DIR"' EXIT
 
-python3 "${TOOLS_ROOT:?Pinned cookbook required}/helpers/addon-package.py" verify --manifest "$ROOT_DIR/package.files" --archive "$ARCHIVE"
+(cd "$ROOT_DIR" && akros package --verify-addon "$ARCHIVE")
 rm -rf "$FIXTURE"
 mkdir -p "$ADDON_DIR"
 cp "$ROOT_DIR/tests/package_fixture/"{main.gd,main.tscn,export_presets.cfg} "$FIXTURE/"
@@ -49,6 +49,7 @@ if grep -Eq '^\[autoload\]|@aviorstudio_gd-supabase' "$FIXTURE/project.godot"; t
     exit 1
 fi
 
+(cd "$ROOT_DIR" && akros package --verify-addon "$ARCHIVE" --installed "$ADDON_DIR")
 (cd "$ADDON_DIR" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$ROOT_DIR/dist/installed-tree.files.sha256"
 sha256sum "$ROOT_DIR/dist/installed-tree.files.sha256" | cut -d' ' -f1 > "$ROOT_DIR/dist/installed-tree.sha256"
 test -s "$ROOT_DIR/dist/web/index.html"

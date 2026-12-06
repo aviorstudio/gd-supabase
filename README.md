@@ -1,4 +1,4 @@
-<!-- Generated from private documentation source. Do not edit directly. Source SHA256: b7ce90c835863605ba43ba2346dfd0f0368419b2d669a82dd0d4dc00ab2658b5 -->
+<!-- Generated from private documentation source. Do not edit directly. Source SHA256: 1850790073094e870af5c0a590e90ea071fcd983ea2a722b0b10ff037cd186de -->
 
 # gd-supabase
 
@@ -76,9 +76,7 @@ var client_id := ClientIdModule.get_client_id()
 
 See `LICENSE`.
 
-## Contributor commands
-
-Install [mise](https://mise.jdx.dev/), then run:
+## Contributor checks
 
 ```sh
 mise run setup
@@ -86,4 +84,6 @@ mise run build
 mise run test
 ```
 
-`mise run help` lists the implemented commands offline. Mise pins SDK versions; the canonical generated Mise task block pins the shared cookbook. `mise run build` packages and verifies outputs, and `mise run test` runs the declared checks without rebuilding. Run `mise run build` again after changing source before packaged integration or browser tests. `mise run fmt` formats addon and test source; intentional invalid fixtures remain unchanged. `mise run clean` removes declared generated outputs.
+Setup installs the locked editor, Web export templates, and Chromium. Build verifies the closed add-on ZIP and exports the installed Web fixture. The tests validate the installed editor lifecycle and the browser smoke. The protected release retains the installed tree digest and browser screenshot.
+
+Use `mise run test:lint`, `mise run test:unit`, `mise run test:integration`, `mise run test:e2e`, or `mise run test:security` for focused checks. `mise run fmt` formats GDScript. `mise run clean` removes declared generated outputs.

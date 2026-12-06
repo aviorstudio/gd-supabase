@@ -1,24 +1,32 @@
-# Keeps the pinned `uses:` refs in .github/workflows and .github/actions current.
-#
-# Every third-party action here is pinned to a commit SHA rather than a tag,
-# which is the point: a tag is a moving reference, and whoever can move it can
-# run code in these jobs. The cost of a SHA is that nothing tells you when it
-# has gone stale -- a tag at least reads as a version. This is the thing that
-# tells you.
-#
-# Minor and patch updates are grouped: they share the same risk profile and CI
-# can merge them without ceremony. Major updates are deliberately excluded, so
-# Dependabot opens one reviewable pull request for each breaking-change boundary.
-version: 2
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-    groups:
-      actions-minor-patch:
-        patterns:
-          - "*"
-        update-types:
-          - minor
-          - patch
+- cooldown:
+    default-days: 3
+    exclude:
+    - nicodes/akros*
+  directories:
+  - /
+  - /.akros
+  groups:
+    actions-minor-patch:
+      exclude-patterns:
+      - nicodes/akros*
+      patterns:
+      - "*"
+      update-types:
+      - minor
+      - patch
+    akros:
+      patterns:
+      - nicodes/akros*
+  package-ecosystem: github-actions
+  schedule:
+    interval: daily
+- package-ecosystem: npm
+  directory: /
+  schedule:
+    interval: weekly
+  groups:
+    browser-security:
+      applies-to: security-updates
+      patterns: ['*']
+version: 2
