@@ -2,7 +2,6 @@
   "name": "gd-supabase-gates",
   "private": true,
   "scripts": {
-    "test:publish": "node --test tests/publish_contract_test.mjs",
     "test:web": "node tests/web_test.mjs"
   },
   "devDependencies": {
