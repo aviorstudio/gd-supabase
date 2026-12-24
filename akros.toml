@@ -3,6 +3,15 @@ version = 2
 [[recipes]]
 name = "godot-addon"
 path = "addon"
+[workflows]
+merge = "ci"
+
+[workflows.release]
+kind = "godot-addon"
+addon = "@aviorstudio_gd-supabase"
+environment = "release"
+validation_timeout = 30
+evidence_assets = ["installed-tree.sha256", "web-evidence.png"]
 
 [merge]
 mode = "auto"
