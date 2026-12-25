@@ -13,6 +13,12 @@ environment = "release"
 validation_timeout = 30
 evidence_assets = ["installed-tree.sha256", "web-evidence.png"]
 
+[workflows.security]
+kind = "godot-addon"
+daily_at_utc = "04:21"
+timeout_minutes = 50
+preparation = "mise-locked"
+
 [merge]
 mode = "auto"
 max_group_size = 10
