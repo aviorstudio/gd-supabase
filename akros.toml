@@ -5,6 +5,7 @@ name = "godot-addon"
 path = "addon"
 [workflows]
 merge = "ci"
+ci = "godot-addon-20-minutes"
 
 [workflows.release]
 kind = "godot-addon"
